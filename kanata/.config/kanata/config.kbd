@@ -30,9 +30,9 @@
 ;; expand $variables inside a named option list.
 ;;
 ;; IMPORTANT: these are matched against PHYSICAL keys -- the names in defsrc, not
-;; the Colemak letters this config outputs. Physical p outputs ';', so listing p
+;; the Colemak letters this config outputs. Physical p outputs '-', so listing p
 ;; as a left-side key makes shift (@t, on physical f) short-circuit to a tap and
-;; type "t;" instead of ":". Each line notes what it outputs.
+;; type "t-" instead of "_". Each line notes what it outputs.
 ;;
 ;;   tap-on-press          side keys     -> tap as soon as the key is pressed
 ;;   tap-on-press-release  home row keys -> tap once pressed AND released
@@ -47,7 +47,7 @@
 )
 
 (deftemplate ropts ()
-  (tap-on-press         y u i o p h n m , . /)  ;; outputs: j l u y ; m k h , . /
+  (tap-on-press         y u i o p h n m , . /)  ;; outputs: j l u y - m k h , . /
   (tap-on-press-release j k l ;)                ;; outputs: n e i o
 )
 
@@ -135,6 +135,40 @@
   ;; did when fn was a plain layer key. Prior idle is off so fn pressed straight
   ;; after typing still reaches the layer instead of resolving to `.
   fn (tap-hold-press 0 $tapping-term grv (layer-while-held function) (require-prior-idle 0))
+
+  ;; Caps word, from tab on the Voyager's symbols layer.
+  cw (caps-word 2000)
+
+  ;; Bracket keys on nav. Each types its own symbol, and see navbrk for pairs.
+  lab (chord navbrk a)
+  lpr (chord navbrk s)
+  rpr (chord navbrk d)
+  rab (chord navbrk f)
+  lcb (chord navbrk lsft)
+  lsb (chord navbrk z)
+  rsb (chord navbrk x)
+  rcb (chord navbrk c)
+)
+
+;; The Voyager's symbol-layer combos. Pressing the two brackets of a pair
+;; together types the pair and steps back inside it, and ) with > types a
+;; closing "/>". These live on nav keys rather than in defchordsv2 so they only
+;; exist while space is held. The cost is that a lone bracket types when it is
+;; released (or 50 ms after it is pressed) instead of when it is pressed.
+(defchords navbrk 50
+  (a)      S-,
+  (s)      S-9
+  (d)      S-0
+  (f)      S-.
+  (lsft)   S-[
+  (z)      [
+  (x)      ]
+  (c)      S-]
+  (s d)    (macro S-9 S-0 left)
+  (z x)    (macro [ ] left)
+  (lsft c) (macro S-[ S-] left)
+  (a f)    (macro S-, S-. left)
+  (d f)    (macro / S-.)
 )
 
 (defsrc
@@ -147,7 +181,7 @@
 
 (deflayer mac_base
   brdn brup mctl sls  _    _    prev pp   next mute vold  volu
-  _    @q   @w   @f   @p   b    j    l    u    y    ;
+  _    @q   @w   @f   @p   b    j    l    u    y    -     ;; - where ; was, as on the Voyager
   esc  @a   @r   @s   @t   @g   m    @n   @e   @i   @o    '
   @z   x    c    d    v    z    k    h    ,    .    /
   @fn       _    @cmd @spc
@@ -161,13 +195,19 @@
   fn        _    _    _
 )
 
-;; macOS screenshots: the rightmost column is full screen / selection / capture
-;; UI, and physical y is selection straight to the clipboard.
+;; The Voyager splits symbols (space) from nav (enter), but the MacBook has one
+;; thumb key, so this layer takes the left half of the Voyager's symbols layer
+;; and the right half of its nav layer. The right-hand symbols are left out
+;; because the number row already has them. ; and : sit where the Voyager's
+;; symbols layer puts them, which displaced pgdn.
+;;
+;; macOS screenshots: p, ' and / are full screen, selection and the capture UI,
+;; and physical y is selection straight to the clipboard.
 (deflayer nav
   _    _    _    _    _    _    _       _    _    _     _     _
-  _    S-2  S-,  /    S-.  S-\  M-C-S-4 _    _    _     M-S-3
-  _    S-1  S-9  S-0  -    S--  left    down up   right M-S-4 _
-  S-[  [    ]    S-]  _    _    _       S-;  _    _     M-S-5
+  @cw  S-1  S-2  S-3  S-4  S-5  M-C-S-4 pgup home _     M-S-3
+  _    @lab @lpr @rpr @rab S--  left    down up   right ;     M-S-4
+  @lcb @lsb @rsb @rcb S-\  _    _       S-;  end  _     M-S-5
   fn        _    _    _
 )
 
