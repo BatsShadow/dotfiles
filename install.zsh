@@ -71,6 +71,11 @@ command -v rustup &>/dev/null && rustup component add rust-analyzer
 # question produces no more turns. Catch up the ones already stuck.
 ~/.claude/hooks/claude-waiting-backfill.sh
 
+# Each shell's oh-my-posh config lives in a session cache file, and every new
+# shell deletes those files once they are 7 days old. A shell left idle that
+# long then draws oh-my-posh's default theme. 365 days keeps the file instead.
+oh-my-posh cache ttl 365
+
 # Hourly check for macOS running out of app serial numbers; see launchwatch.sh.
 ~/.config/launchwatch/launchd/install.sh
 
