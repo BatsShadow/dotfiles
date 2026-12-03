@@ -160,7 +160,7 @@ it over. A second press while already focused runs the app's `--on-focus` action
 | alt-H | Slack | — |
 | alt-Y | Crest / YouTube | re-select the YouTube tab |
 | alt-C | Calendar | open calendar |
-| alt-; | Discord | — |
+| alt-minus | Discord | — |
 | alt-Z | Zoom | — |
 
 Crest has one window per role (Browser, Email, YouTube), and app keys find it by

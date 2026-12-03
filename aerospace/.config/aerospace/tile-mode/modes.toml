@@ -30,10 +30,6 @@ cmd-m = []
 alt-slash = []
 alt-shift-slash = []
 
-# Resize
-alt-shift-minus = 'resize smart -50'
-alt-shift-equal = 'resize smart +50'
-
 # Focus (Colemak-DH: m=left, n=down, e=up, i=right)
 alt-m = 'focus left'
 alt-n = 'focus down'
@@ -57,7 +53,7 @@ alt-u = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-i
 alt-o = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.pauldavis.crest --app-name Crest --role Browser'
 alt-l = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.pauldavis.crest --app-name Crest --role Email --on-focus /Users/scott/.config/aerospace/toggle-email-pin.sh'
 alt-h = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.tinyspeck.slackmacgap --app-name Slack'
-alt-semicolon = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.hnc.Discord --app-name Discord'
+alt-minus = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.hnc.Discord --app-name Discord'
 alt-y = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.pauldavis.crest --app-name Crest --role YouTube --on-focus "/Users/scott/.config/aerospace/crest-show-tab.sh 3 4"'
 alt-k = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.apple.iCal --app-name Calendar --on-focus /Users/scott/.config/aerospace/open-calendar.sh'
 alt-comma = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --app-id com.apple.Safari --app-name Safari'
@@ -81,7 +77,7 @@ alt-shift-u = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh -
 alt-shift-o = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.pauldavis.crest --app-name Crest --role Browser'
 alt-shift-l = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.pauldavis.crest --app-name Crest --role Email'
 alt-shift-h = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.tinyspeck.slackmacgap --app-name Slack'
-alt-shift-semicolon = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.hnc.Discord --app-name Discord'
+alt-shift-minus = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.hnc.Discord --app-name Discord'
 alt-shift-y = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.pauldavis.crest --app-name Crest --role YouTube'
 alt-shift-k = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.apple.iCal --app-name Calendar'
 alt-shift-comma = 'exec-and-forget /Users/scott/.config/aerospace/tile-mode/app.sh --stage --app-id com.apple.Safari --app-name Safari'

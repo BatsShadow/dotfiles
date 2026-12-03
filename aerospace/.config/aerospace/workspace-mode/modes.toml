@@ -102,10 +102,6 @@ ctrl-alt-n = 'join-with down'
 ctrl-alt-e = 'join-with up'
 ctrl-alt-i = 'join-with right'
 
-# Resize
-alt-shift-minus = 'resize smart -50'
-alt-shift-equal = 'resize smart +50'
-
 # Gap/layout modes — number row
 alt-0 = 'exec-and-forget /Users/scott/.config/aerospace/workspace-mode/auto-config.aerospace.sh'
 alt-4 = 'exec-and-forget /Users/scott/.config/aerospace/workspace-mode/auto-config.aerospace.sh'
@@ -202,8 +198,8 @@ alt-shift-h = [
   'exec-and-forget /Users/scott/.config/aerospace/workspace-mode/auto-config.aerospace.sh',
 ]
 
-alt-semicolon = 'exec-and-forget /Users/scott/.config/aerospace/dispatch.sh --app-id com.hnc.Discord --app-name Discord --workspace Discord'
-alt-shift-semicolon = [
+alt-minus = 'exec-and-forget /Users/scott/.config/aerospace/dispatch.sh --app-id com.hnc.Discord --app-name Discord --workspace Discord'
+alt-shift-minus = [
   'move-node-to-workspace Discord',
   'workspace Discord',
   'exec-and-forget /Users/scott/.config/aerospace/workspace-mode/auto-config.aerospace.sh',
